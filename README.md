@@ -2,7 +2,9 @@
 
 An original 2.5D platformer about a boy and his family setting out for Sukkos in Jerusalem. Eighteen connected levels lead from the family cottage to the outer court of the Beis Hamikdash. Characters, buildings, crops, water and platforms are 3D models set against [painted landscapes](art/bg.png).
 
-![A boy waves beside his family cottage, with Jerusalem in the hills beyond the farm.](art/village.jpg)
+[**Play Sukkah Adventure**](https://sukkah-adventure.vercel.app/)
+
+[![A boy waves beside his family cottage, with Jerusalem in the hills beyond the farm.](art/village.jpg)](https://sukkah-adventure.vercel.app/)
 
 ## Play
 
