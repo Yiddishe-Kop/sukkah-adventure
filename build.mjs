@@ -1,6 +1,6 @@
 import {build} from 'esbuild'
 import {mkdir,rm,readFile,writeFile,copyFile} from 'node:fs/promises'
-import {basename,resolve} from 'node:path'
+import {basename,resolve,relative} from 'node:path'
 import sharp from 'sharp'
 
 // Only the game is a web entry point. The local studio uses the same models.
@@ -19,7 +19,9 @@ const pictures={
     builder.onResolve({filter:/\.(png|jpg)$/},args=>{
       if(basename(args.path)==='arrival.jpg')return
       const file=resolve(args.resolveDir,args.path)
-      return {path:file.replace(/\.(png|jpg)$/,'.webp'),namespace:'art',pluginData:file}
+      // Relative module IDs keep the bundle hash stable across checkouts.
+      const id=relative(process.cwd(),file).replaceAll('\\','/')
+      return {path:id.replace(/\.(png|jpg)$/,'.webp'),namespace:'art',pluginData:file}
     })
     builder.onLoad({filter:/.*/,namespace:'art'},async({pluginData:file})=>{
       const contents=await sharp(file).webp({quality:file.endsWith('.png')?91:88,effort:5}).toBuffer()
