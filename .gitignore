@@ -1,0 +1,19 @@
+node_modules/
+.DS_Store
+.test-output/
+dist/
+.vercel/
+.env
+.env.*
+*.log
+
+# Concept studies, early prototypes and generated standalone exports
+/concept-art/
+/art/landscapes.md
+/art/boy.png
+/art/props.png
+/art/stone.png
+/game.js
+/index.html
+/pack.cjs
+/*.html

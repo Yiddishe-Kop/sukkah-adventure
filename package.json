@@ -1,0 +1,21 @@
+{
+  "name": "sukkah-adventure",
+  "version": "0.0.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "dev": "node preview.mjs",
+    "preview": "node scripts/serve.mjs",
+    "offline": "node scripts/offline.mjs",
+    "thumbnails": "node scripts/thumbnails.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "sharp": "0.34.5"
+  }
+}
