@@ -35,25 +35,28 @@ const result=await build({
 const outputs=Object.keys(result.metafile.outputs)
 const url=pattern=>'/assets/'+basename(outputs.find(path=>pattern.test(path)))
 const script=url(/\/course-[\w-]+\.js$/)
-const painting=url(/\/map-kinds-[\w-]+\.webp$/)
 const host=process.env.VERCEL_PROJECT_PRODUCTION_URL||process.env.VERCEL_URL
 const origin=host?'https://'+new URL('https://'+host).host:''
 const head=[
   '<link rel="icon" type="image/png" href="/lamb.png">',
   '<link rel="apple-touch-icon" href="/lamb.png">',
-  '<link rel="preload" as="image" href="'+painting+'">',
+  '<link rel="preload" as="script" href="'+script+'">',
   '<meta property="og:type" content="website">',
   '<meta property="og:title" content="Sukkah Adventure · The Road to Jerusalem">',
   '<meta property="og:description" content="Build a Sukkah, rescue a baby dove and lead your little lamb to Jerusalem. Explore 18 levels in this family platform game.">',
-  '<meta property="og:image" content="'+origin+'/journey.jpg">',
-  '<meta property="og:image:alt" content="The first eight stops on the road to Jerusalem">',
+  '<meta property="og:image" content="'+origin+'/village.jpg">',
+  '<meta property="og:image:width" content="1200">',
+  '<meta property="og:image:height" content="630">',
+  '<meta property="og:image:alt" content="The boy waves in his sunny village in the Jerusalem hills.">',
   '<meta name="twitter:card" content="summary_large_image">'
 ]
 if(origin)head.push('<link rel="canonical" href="'+origin+'/">')
-const html=template.replace('</head>',head.join('\n')+'\n</head>').replace('src="/course.js"','src="'+script+'"')
+const html=template.replace('</head>',head.join('\n')+'\n</head>')
+  .replace('<!-- mascot -->','<img src="/lamb.png" alt="">')
+  .replace('src="/course.js"',`src="${script}" onerror="document.getElementById('loading-title').hidden=true;document.getElementById('load-error').hidden=false"`)
 await Promise.all([
   writeFile('dist/index.html',html),
   copyFile('src/thumbs/lamb.png','dist/lamb.png'),
-  copyFile('art/journey.jpg','dist/journey.jpg')
+  copyFile('art/village.jpg','dist/village.jpg')
 ])
 console.log('Built Sukkah Adventure in dist/ with '+outputs.length+' cacheable files.')

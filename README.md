@@ -2,6 +2,8 @@
 
 An original 2.5D platformer about a boy and his family setting out for Sukkos in Jerusalem. Eighteen connected levels lead from the family cottage to the outer court of the Beis Hamikdash. Characters, buildings, crops, water and platforms are 3D models set against [painted landscapes](art/bg.png).
 
+![A boy waves beside his family cottage, with Jerusalem in the hills beyond the farm.](art/village.jpg)
+
 ## Play
 
 On the journey map, choose **Let’s go!** to start in the village. Play with a keyboard or the on-screen controls in a browser with WebGL 2. Progress stays in your browser. You can close the game and pick up where you left off on the same device.

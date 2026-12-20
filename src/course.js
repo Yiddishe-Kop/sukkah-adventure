@@ -24,8 +24,14 @@ drawHud()
 function startupError(error){
  const missing=/WebGL context|WebGL 2/i.test(error.message)
  $('load').hidden=false
- $('load').textContent=missing?'WebGL 2 is unavailable. Open the game in a browser with hardware acceleration.':'The hills couldn’t load. '+error.message
- throw error
+ $('loading-title').hidden=true
+ $('load-error').hidden=false
+ if(missing){
+    $('problem').textContent='The 3D view couldn’t start'
+    $('solution').textContent='This adventure needs WebGL 2. Close other game tabs and try again, or open the game in a browser with hardware acceleration.'
+ }
+ $('retry').focus()
+ console.error(error)
 }
 function save(){
  if(!g||g.practice)return

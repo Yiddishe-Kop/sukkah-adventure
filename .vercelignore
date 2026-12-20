@@ -1,0 +1,21 @@
+# Only the static game and its build inputs are needed by the hosting service.
+.git/
+.env*
+node_modules/
+dist/
+.test-output/
+*.log
+/index.html
+/Sukkah*.html
+/Model*.html
+/art/landscapes.md
+/art/boy.png
+/art/props.png
+/art/stone.png
+/concept-art/
+/game.js
+/pack.cjs
+/preview.mjs
+/scripts/
+/test/
+/src/studio.*
