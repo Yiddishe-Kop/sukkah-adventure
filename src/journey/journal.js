@@ -1,3 +1,4 @@
+import {levelPoints} from './points.js'
 import {rewardIcon} from './objectives.js'
 import {newGame,platforms,checkpoints,goal} from '../game.js'
 import {journey,chapter,ready} from './atlas.js'
@@ -6,7 +7,7 @@ import {syncRides} from './platforms.js'
 
 export const saveKey='sukkah.journey.1'
 export function blankBook(){
- return {version:1,current:'village',wallet:0,done:{},runs:{},stars:{},picked:{},charms:[],finished:false}
+ return {version:1,current:'village',wallet:0,done:{},runs:{},best:{},stars:{},picked:{},charms:[],finished:false}
 }
 const facts=['jug','water','watered','harvest','rope','chest']
 const visits=['weaver','farmhouse','orchard']
@@ -45,7 +46,10 @@ export function readBook(storage){
    if(!raw||raw.version!==1)return book
    for(const {id} of journey){
      if(!ready(book,id))continue
-     if(raw.done?.[id]===true)book.done[id]=true
+     if(raw.done?.[id]===true){
+       book.done[id]=true
+       if(count(raw.best?.[id]))book.best[id]=count(raw.best[id])
+     }
      const data=raw.runs?.[id]
      if(data&&typeof data==='object'&&Array.isArray(data.taken)&&Array.isArray(data.safe))book.runs[id]=data
      remember(book,id,known(raw.picked?.[id],slots),count(raw.stars?.[id],3))
@@ -142,6 +146,7 @@ export function capture(book,g,storage){
  book.charms=[...new Set([...book.charms,...Object.keys(g.decorations)])]
  if(g.won){
     book.done[id]=true
+    book.best[id]=Math.max(book.best[id]||0,levelPoints(g))
     delete book.runs[id]
     if(id==='temple')book.finished=true
  }else if(!book.done[id]||g.replay)book.runs[id]=record(g)
@@ -153,6 +158,7 @@ export function mergeBook(book,other,active){
  const newer=Object.keys(other.done).length>Object.keys(book.done).length
  for(const {id} of journey){
     remember(book,id,other.picked[id]||[],other.stars[id]||0)
+    if(other.best[id]>(book.best[id]||0))book.best[id]=other.best[id]
     if(other.done[id]&&!book.done[id]){
        book.done[id]=true
        delete book.runs[id]

@@ -37,6 +37,10 @@ At the end of [level 18](art/jerusalem-map.jpg), choose **Family photo** and **S
 
 Each level has three optional golden pomegranates. The map remembers each pomegranate across replays, so you can return just for those you missed. The three dots on a stop correspond to fruit from left to right. A green check on the level map marks a fruit you found. Sukkah decorations stay collected too. An unfinished stop shows your next task and raised flags. A completed one shows the reward you earned. The adventure saves in this browser when storage is available. A return to a level starts on safe ground. Practice areas are separate from story progress.
 
+### Points and coins
+
+The gold star shows points for this level. Pick up a coin for 10 points, gather a material for 25, raise a flag or complete a task for 50, and find a pomegranate or a hidden decoration for 100. Finishing a level adds 500. Spend your coins freely. Your points stay put. Pause during a replay to see your personal best.
+
 ## The first level
 
 A small gold chevron floats above each interaction. Walk up to see one action at a time. On touchscreens, tap the nearby chevron, the action label or E to use it. The large yellow jump button always jumps.

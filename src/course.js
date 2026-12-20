@@ -1,4 +1,5 @@
 import arrival from '../art/arrival.jpg'
+import {levelPoints} from './journey/points.js'
 import {showTrail} from './journey/mini.js'
 import {returnToFlag} from './journey/checkpoint.js'
 import {makeMap} from './journey/map.js'
@@ -130,6 +131,7 @@ function panel(){
  $('markers').hidden=open;$('message').hidden=true
  $('sub').textContent=g.practice?'PRACTICE  ·  '+trials[start].label.toUpperCase():
     finale?'בית המקדש':finished?'LEVEL '+(level.index+1)+' COMPLETE':'LEVEL '+(level.index+1)+' OF '+journey.length
+ if(!finished&&!g.practice&&book.best[start])$('sub').textContent+='  ·  BEST '+book.best[start]+' PTS'
  $('title').textContent=finished&&finale?'Chag Sameach!':level.title
  $('summary').textContent=finished?level.ending:g.course?g.course.hint:villageGuide()
  $('route').hidden=finished||compactTrials.has(start)
@@ -144,7 +146,7 @@ function panel(){
  if(finished){
     const bonus=finale?Object.values(book.stars).reduce((a,b)=>a+b,0):g.bonus
     const perfect=bonus===(finale?3*journey.length:3)
-    $('result').innerHTML='<span>'+symbol('coin')+g.wallet+' coins</span><span class="'+(perfect?'perfect':'')+'">'+symbol('fruit')+bonus+'/'+(finale?3*journey.length:3)+(perfect?' ✓':'')+'</span>'
+    $('result').innerHTML='<span class="total-points">'+levelPoints(g)+' pts</span><span aria-label="'+g.wallet+' coins">'+symbol('coin')+g.wallet+'</span><span class="'+(perfect?'perfect':'')+'">'+symbol('fruit')+bonus+'/'+(finale?3*journey.length:3)+(perfect?' ✓':'')+'</span>'
  }
  $('view-map').hidden=finished
  $('restart').hidden=finished||mini
@@ -365,6 +367,11 @@ function hud(){
  }
  if($('fruit').textContent!==g.bonus+'/3')bump($('fruit').parentElement)
  set('score',g.wallet);set('fruit',g.bonus+'/3')
+ const points=levelPoints(g)
+ if(+$('points').textContent!==points){
+    set('points',points)
+    if(points)bump($('points').parentElement)
+ }
  $('hearts').setAttribute('aria-label',p.hp+' hearts')
  heartIcons.forEach((o,j)=>o.classList.toggle('lost',j>=p.hp))
  const current=g.won?(start==='temple'?'Chag Sameach!':'Level complete!'):name
@@ -379,7 +386,7 @@ function hud(){
  const vertical=close&&Number.isFinite(y)&&Math.abs(y-p.y-(station?0:1))>1.15
  $('compass').hidden=(station?here:close&&!vertical)||g.won||!!station&&g.p.target===station
  $('compass').className=vertical?(y>p.y?'up':'below'):x<p.x?'left':''
- markers(g)
+ markers(g,art)
  for(let ev of g.events){
    if(ev.kind==='arrival')messageUntil=0
    effect(ev.kind)

@@ -12,13 +12,16 @@ export function route(g){
  $('route').innerHTML=steps.map(([art,name,done],index)=>
     '<div class="'+(done?'got':next===index?'current':'')+'" aria-label="'+name+(done?', done':next===index?', next':'')+'"><i>'+symbol(art)+'</i>'+name+'</div>').join('')
 }
-function checklist(g){
+function checklist(g,goalArt){
  const list=g.course?storyList(g):[
   ['jug','Jug',g.jug],['drop',g.watered?'Watered':'Water',g.watered||g.water],
   ['flax',g.harvest?'Picked':'Flax',g.harvest],['coil','Rope',g.rope],['branch','Schach',g.leaves===3,g.leaves+'/3']
  ]
  const row=$('supplies')
- const state=list.map(([,name,done,count])=>name+' '+(count||(done?'done':'needed'))).join(', ')
+ const target=g.course?goalArt:!g.jug?'jug':!g.watered?(g.water?'flax':'drop'):
+    g.leaves<3?'branch':!g.harvest?'flax':!g.rope?'coil':null
+ const next=list.findIndex(([art,,done])=>art===target&&!done)
+ const state=list.map(([,name,done,count],i)=>name+' '+(count||(done?'done':'needed'))+(i===next?', next':'')).join(', ')
  if(row.dataset.status===state)return
  row.dataset.status=state;row.setAttribute('aria-label','Mission progress. '+state+'. Open checklist')
  for(const [i,[art,name,done,count]] of list.entries()){
@@ -33,6 +36,7 @@ function checklist(g){
     part.querySelector('small').textContent=name
     part.querySelector('b').textContent=count||(done?'✓':'')
     part.classList.toggle('earned',done)
+    part.classList.toggle('next',i===next)
     if(changed)bump(part)
  }
 }
@@ -121,8 +125,8 @@ export function makeMarkers(world,onUse,state){
  const narrow=matchMedia('(max-width: 610px)')
  const curtain=$('curtain')
  let lastRoom
- return function paint(g){
-   checklist(g)
+ return function paint(g,goalArt){
+   checklist(g,goalArt)
    const active=nearest(g),p=g.p
    if(lastRoom!==g.room){
      for(const {slot} of nodes.values())slot.hidden=true

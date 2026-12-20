@@ -91,7 +91,7 @@
 #journey{width:4.19cqw;background:radial-gradient(ellipse at 50% 10%,#86f5b3,#22977d 65%,#0c4b3f)}
 #journey svg{width:70%;height:70%}
 #compass.up svg{transform:rotate(-90deg)}#compass.below svg{transform:rotate(90deg)}
-#result{gap:.5cqw;justify-content:center;color:#784112;font:bold 1.567cqw/1 Georgia;margin:.84cqw 0}
+#result{gap:.5cqw;white-space:nowrap;justify-content:center;color:#784112;font:bold 1.567cqw/1 Georgia;margin:.84cqw 0}
 #result img{width:2.86cqw;height:2.86cqw;object-fit:contain;margin-left:.47cqw}
 #load{z-index:9;text-align:center}
 #loading-title img{width:10cqw;height:10cqw;display:block;margin:0 auto 1cqw;object-fit:contain;filter:drop-shadow(0 .5cqw .23cqw #17394f80)}
@@ -118,19 +118,8 @@
 @media(max-aspect-ratio:2/3){
  #map{grid-template-rows:min(28cqw,15cqh) minmax(0,1fr) min(58cqw,30cqh)}
  #journey{width:10.85cqw}
- #hearts svg{width:6.34cqw}
- #hud .right{gap:1.34cqw}
  #hud .coins.wide{font-size:4.55cqw;letter-spacing:-.16cqw}
  #map-top #back{top:max(1.65cqw,1cqh)}
- .coins{font-size:5.71cqw}
- .fruit{font-size:4.93cqw}
- #pom img{width:6.83cqw}
- .supply small{font-size:2.4cqw}
- .supply b{font-size:2.43cqw}
- .supply{padding-inline:.847cqw}
- #supplies{max-width:97cqw}
- .coins,.fruit{margin-left:1.69cqw}
- #currency img{width:8.12cqw}
  #map-top{gap:2.23cqw 1cqw}
  #back{width:9cqw;top:2.2cqw;left:2.38cqw}
  #back:not([hidden])+strong{margin-left:9.31cqw}
@@ -269,6 +258,7 @@
 #result .perfect{background:linear-gradient(#fffab6,#ffe65b);box-shadow:inset 0 0 0 .093em #df9931,0 .088em .029em #8f4e15;
  color:#64340e;border-radius:2em}
 #result img{margin-left:0}
+#result .total-points{color:#147154;padding-inline:.18em .28em;white-space:nowrap}
 @media(max-aspect-ratio:2/3){
  #panel.done .row{margin:2.18cqw 0}
  #unlocked{margin:.36em auto;padding-block:.23em}
@@ -287,7 +277,7 @@
     for the family, raised arms and the Four Kinds. */
  main.show-result{display:grid;grid-template-rows:auto minmax(0,1fr);width:100vw;height:100dvh;place-items:center;
     background:linear-gradient(#0f65b0,#39a8c1 58%,#104777)}
- .show-result canvas{grid-row:2;align-self:stretch;width:100%;height:100%;min-height:0}
+ .show-result canvas{position:relative;top:auto;grid-row:2;align-self:stretch;width:100%;height:100%;min-height:0}
  .show-result #panel.done{grid-row:1;position:relative;width:100%;padding:2.6cqw 0 3.9cqw;align-items:center;justify-items:center;background:none}
 }
 @media(orientation:portrait) and (min-aspect-ratio:671/1000){

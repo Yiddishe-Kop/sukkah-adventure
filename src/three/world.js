@@ -195,8 +195,15 @@ export function createWorld(canvas,state,shared=null){
  const portrait=matchMedia('(orientation:portrait)')
  const scene=node(stage)
  renderer.shadowMap.enabled=true
- const bg=new T.TextureLoader().load(course?landscapes[course.sky]:image);bg.colorSpace=T.SRGBColorSpace
- stage.background=bg;stage.fog=new T.Fog(0x9ad5f0,25.82,48.53)
+ // Network images can still be in flight when geometry is ready. Wait for
+ // the painting before revealing the scene, with sky blue for offline errors.
+ const bg=new T.Texture()
+ bg.colorSpace=T.SRGBColorSpace
+ const clearSky=new T.Color(0x63c7f9)
+ const painting=new T.ImageLoader().loadAsync(course?landscapes[course.sky]:image).then(img=>{
+    bg.image=img;bg.needsUpdate=true;stage.background=bg
+ }).catch(()=>{})
+ stage.fog=new T.Fog(0x9ad5f0,25.82,48.53)
  camera.fov=31;camera.updateProjectionMatrix()
  sun.shadow.normalBias=.024;sun.shadow.bias=-.00012
  const visible=[],animated=[]
@@ -264,7 +271,7 @@ export function createWorld(canvas,state,shared=null){
  let cx,cy,heading,shake=0,wellTime=-10,figTime=-10,chestTime=-10,low=!!software,turnLag=0,previous
  // Keep the boy inside the frame even at the two ends on a tall phone.
  function followLimit(x){
-   const half=20.88*clamp(1.53/camera.aspect,1,1.094)*Math.tan(camera.fov*PI/360)*camera.aspect
+   const half=20.88*clamp(1.53/camera.aspect,1,1.194)*Math.tan(camera.fov*PI/360)*camera.aspect
    const margin=Math.max(1.64,half-2.457)
    if(course)return clamp(x,Math.min(course.min+margin,course.min+6),Math.max(course.max-margin,course.max-6))
    return clamp(x,Math.min(-2.13,-5.79+margin),Math.max(113.1,119.8-margin))
@@ -281,7 +288,7 @@ export function createWorld(canvas,state,shared=null){
    const craft=p.action
    scene.visible=!inside
    if(!course){interior.root.visible=inside&&!cave;grotto.root.visible=cave}
-   stage.background=cave?deep:inside?indoors:bg
+   stage.background=cave?deep:inside?indoors:bg.image?bg:clearSky
    sky.intensity=cave?1.237:inside?1.116:1.297;sun.intensity=cave?2.116:inside?1.873:2.825
    rim.intensity=inside?1.83:2.202;fill.intensity=inside?.91:.774
    if(path)path.lighting(g)
@@ -316,7 +323,7 @@ export function createWorld(canvas,state,shared=null){
    const targetY=1.07*reveal+clamp(Math.max(Math.min(p.y,y+.57)+2.135,p.y+1.07),2.135,course?10.74:7.96)
    cy=damp(cy,cave?2.647+.249*p.y:inside?1.766:g.won?(course?p.y+(finale?3.32:1.79):1.825):targetY,4.4,d)
    const w=camera.aspect
-   const dist=cave?15.537*clamp(1.65/w,1,1.134):inside?10.645*clamp(1.625/w,1,1.21):(20.88-(finale?-1.26:6.29)*win)*clamp(1.53/w,1,1.094)
+   const dist=cave?15.537*clamp(1.65/w,1,1.134):inside?10.645*clamp(1.625/w,1,1.21):(20.88-(finale?-1.26:6.29)*win)*clamp(1.53/w,1,1.194)
    const offset=Math.sin(time*88)*shake*.37
    if(shake>0)shake=Math.max(0,shake-d)
    camera.position.set(cx+offset-win*(finale?4.83:1.63),cy+dist*.153+offset,dist*.988)
@@ -466,15 +473,14 @@ export function createWorld(canvas,state,shared=null){
    // Draw the first frame while the loading screen is still up. Upload
    // the off-camera geometry with a tiny scissor before the first run.
    // This also warms the shaders for materials that first occur at the farm.
-   if(bg.image?.decode)await bg.image.decode().catch(()=>{})
-   if(software)return
+   if(software)return painting
    const uncull=[]
    stage.traverse(o=>{
       if(o.isMesh&&o.frustumCulled){o.frustumCulled=false;uncull.push(o)}
    })
    try{
       if(interior)interior.root.visible=false
-      await renderer.compileAsync(scene,camera,stage)
+      await Promise.all([painting,renderer.compileAsync(scene,camera,stage)])
       renderer.setScissor(0,0,2,2);renderer.setScissorTest(true)
       render(state,0)
       for(const [object] of visible)object.visible=true
@@ -489,7 +495,7 @@ export function createWorld(canvas,state,shared=null){
       renderer.render(stage,camera)
    }finally{
       for(const o of uncull)o.frustumCulled=true
-      scene.visible=true;stage.background=bg
+      scene.visible=true;stage.background=bg.image?bg:clearSky
       if(!course){interior.root.visible=false;grotto.root.visible=false}
       renderer.setScissorTest(false)
       shadowCentre=-145;previous=null
